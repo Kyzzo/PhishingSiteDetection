@@ -1,0 +1,7 @@
+feature_set,method,rank_impurity,rank_permutation,rank_lr
+full,rank_impurity,1.0,0.479,0.633
+full,rank_permutation,0.479,1.0,0.46
+full,rank_lr,0.633,0.46,1.0
+ablated,rank_impurity,1.0,0.897,0.268
+ablated,rank_permutation,0.897,1.0,0.184
+ablated,rank_lr,0.268,0.184,1.0
