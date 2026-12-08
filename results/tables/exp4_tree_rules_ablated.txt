@@ -1,0 +1,43 @@
+|--- NoOfOtherSpecialCharsInURL <= 2.50
+|   |--- DegitRatioInURL <= 0.01
+|   |   |--- NoOfSubDomain <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- NoOfSubDomain >  0.50
+|   |   |   |--- TLDLegitimateProb <= 0.00
+|   |   |   |   |--- truncated branch of depth 19
+|   |   |   |--- TLDLegitimateProb >  0.00
+|   |   |   |   |--- truncated branch of depth 27
+|   |--- DegitRatioInURL >  0.01
+|   |   |--- NoOfOtherSpecialCharsInURL <= 1.50
+|   |   |   |--- URLCharProb <= 0.04
+|   |   |   |   |--- truncated branch of depth 13
+|   |   |   |--- URLCharProb >  0.04
+|   |   |   |   |--- truncated branch of depth 18
+|   |   |--- NoOfOtherSpecialCharsInURL >  1.50
+|   |   |   |--- NoOfDegitsInURL <= 4.50
+|   |   |   |   |--- truncated branch of depth 16
+|   |   |   |--- NoOfDegitsInURL >  4.50
+|   |   |   |   |--- truncated branch of depth 4
+|--- NoOfOtherSpecialCharsInURL >  2.50
+|   |--- NoOfOtherSpecialCharsInURL <= 3.50
+|   |   |--- NoOfSubDomain <= 1.50
+|   |   |   |--- CharContinuationRate <= 0.53
+|   |   |   |   |--- truncated branch of depth 13
+|   |   |   |--- CharContinuationRate >  0.53
+|   |   |   |   |--- truncated branch of depth 11
+|   |   |--- NoOfSubDomain >  1.50
+|   |   |   |--- LetterRatioInURL <= 0.58
+|   |   |   |   |--- truncated branch of depth 15
+|   |   |   |--- LetterRatioInURL >  0.58
+|   |   |   |   |--- truncated branch of depth 9
+|   |--- NoOfOtherSpecialCharsInURL >  3.50
+|   |   |--- NoOfDegitsInURL <= 0.50
+|   |   |   |--- LetterRatioInURL <= 0.61
+|   |   |   |   |--- truncated branch of depth 10
+|   |   |   |--- LetterRatioInURL >  0.61
+|   |   |   |   |--- truncated branch of depth 8
+|   |   |--- NoOfDegitsInURL >  0.50
+|   |   |   |--- URLLength <= 41.50
+|   |   |   |   |--- truncated branch of depth 5
+|   |   |   |--- URLLength >  41.50
+|   |   |   |   |--- class: 1

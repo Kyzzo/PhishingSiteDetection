@@ -22,9 +22,9 @@ The models also relied on very few features. With all 50 features they depended 
 
 ## Why these scores are too good
 
-Every legitimate URL in the data starts with `https://www.` and the URL features partly give that away so the models can score highly without learning much about phishing. When we tested only URLs that all start with `https://www.` a Random Forest scored just 0.83 F1. Experiment 5 showed the same problem because text models scored about 0.997 on raw URLs but only about 0.87 once the prefix was removed and the deep learning model did no better than the simple one.
+Every legitimate URL in the data starts with `https://www.` and the URL features partly give that away so the models can score highly without learning much about phishing. When we tested only URLs that all start with `https://www.` the tuned Random Forest scored just 0.84 F1, Logistic Regression 0.88 and the Decision Tree 0.74. Experiment 5 showed the same problem because text models scored about 0.997 on raw URLs but only about 0.87 once the prefix was removed and the deep learning model did no better than the simple one.
 
-A realistic score for a detector that only sees the URL is therefore about 0.83 to 0.87 F1.
+A realistic score for a detector that only sees the URL is therefore about 0.84 to 0.88 F1 for the better models.
 
 ## Limits
 
@@ -32,4 +32,4 @@ Most legitimate sites in the data are top-ranked homepages so the shortcut canno
 
 ## Conclusion
 
-Near-perfect scores on this dataset come from features that give the answer away and once we removed that shortcut every model dropped to about 0.83 to 0.87 F1 while deep learning did not beat a simple baseline. A phishing detector built on this dataset should be judged on the harder test and not on the headline score.
+Near-perfect scores on this dataset come from features that give the answer away and once that shortcut no longer helped the better models dropped to about 0.84 to 0.88 F1 and the Decision Tree to 0.74 while deep learning did not beat a simple baseline. A phishing detector built on this dataset should be judged on the harder test and not on the headline score.

@@ -25,7 +25,6 @@ def get_models() -> dict[str, Pipeline]:
     also needs a scaling step inside its pipeline, so scaling is fit only on
     training folds during cross-validation.
     """
-    # TODO: implement
     return {
         "logistic_regression": Pipeline(
             steps=[

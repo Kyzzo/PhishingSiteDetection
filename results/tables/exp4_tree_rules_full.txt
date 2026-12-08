@@ -1,0 +1,13 @@
+|--- URLSimilarityIndex <= 98.50
+|   |--- class: 1
+|--- URLSimilarityIndex >  98.50
+|   |--- LineOfCode <= 99.00
+|   |   |--- class: 1
+|   |--- LineOfCode >  99.00
+|   |   |--- IsHTTPS <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- IsHTTPS >  0.50
+|   |   |   |--- NoOfSubDomain <= 0.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- NoOfSubDomain >  0.50
+|   |   |   |   |--- class: 0
