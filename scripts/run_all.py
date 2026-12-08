@@ -30,6 +30,7 @@ EXPERIMENTS = [
     ("exp3", "experiments.exp3_tuning", ["--n-iter", "20"], ["--n-iter", "5"]),
     ("exp4", "experiments.exp4_feature_importance", [], []),
     ("exp5", "experiments.exp5_deep_learning", [], ["--url-mode", "normalized"]),
+    ("errors", "experiments.error_analysis", [], []),  # needs the models exp3 saves
 ]
 
 
@@ -63,7 +64,7 @@ def run(steps, keep_going=False, runner=subprocess.run) -> list[tuple[str, str, 
 
 def main():
     parser = argparse.ArgumentParser(description="Run every experiment in order.")
-    parser.add_argument("--only", nargs="+", metavar="EXP", help="run just these (exp1 ... exp5)")
+    parser.add_argument("--only", nargs="+", metavar="EXP", help="run just these (exp1 ... exp5, errors)")
     parser.add_argument("--skip", nargs="+", metavar="EXP", help="run all but these")
     parser.add_argument("--quick", action="store_true", help="fewer tuning settings, normalized URLs only")
     parser.add_argument("--keep-going", action="store_true", help="continue after a failure")
@@ -82,8 +83,8 @@ def main():
 
     print("\n=== Summary")
     for name, status, seconds in results:
-        print(f"  {name:5s} {status:8s} {seconds / 60:6.1f} min")
-    print(f"  total          {sum(s for *_, s in results) / 60:6.1f} min")
+        print(f"  {name:6s} {status:8s} {seconds / 60:6.1f} min")
+    print(f"  total           {sum(s for *_, s in results) / 60:6.1f} min")
     sys.exit(0 if all(status == "ok" for _, status, _ in results) else 1)
 
 

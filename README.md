@@ -7,9 +7,8 @@ We compare Logistic Regression, Decision Tree, and Random Forest on the
 We test whether feature selection and hyperparameter tuning help, and look at which URL and
 page features drive the predictions. We focus on **recall** and **F1** with **phishing as the positive class**.
 
-> **Status:** the modeling code is stubbed out for the team to build. Each stub's docstring says what
-> to implement and who owns it. [SCHEDULE.md](SCHEDULE.md) has the week-by-week plan. `pytest` fails
-> until the stubs are implemented. Getting it to pass is the first milestone.
+> **Status:** all five experiments and the error analysis are implemented, with results in `results/`
+> and write-ups in `reports/`. [SCHEDULE.md](SCHEDULE.md) has the original plan and who owned what.
 
 ## Setup
 
@@ -18,7 +17,7 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows  (macOS/Linux: source .venv/bin/activate)
 pip install -r requirements.txt
 python scripts/download_data.py # saves data/raw/PhiUSIIL_Phishing_URL_Dataset.csv
-pytest                          # tests on synthetic data (fail until the stubs are implemented)
+pytest                          # tests on synthetic data
 ```
 
 ## Running the experiments
@@ -36,10 +35,11 @@ Or run each command from the repo root:
 | # | Command | Question | Outputs |
 |---|---------|----------|---------|
 | 1 | `python -m experiments.exp1_full_features` | Which model works best on all usable features? | `results/tables/exp1_full_features.csv`, confusion matrices in `results/figures/exp1/` |
-| 2 | `python -m experiments.exp2_feature_selection --k 10 15 20` | Does a smaller feature set keep performance and cut training time? | `results/tables/exp2_feature_selection_rf.csv` |
+| 2 | `python -m experiments.exp2_feature_selection --k 10 15 20` | Does a smaller feature set keep performance and cut training time? | `results/tables/exp2_feature_selection.csv`, `exp2_feature_ranking.csv` |
 | 3 | `python -m experiments.exp3_tuning --n-iter 20` | How much does CV hyperparameter tuning help over the defaults? | `results/tables/exp3_tuning.csv`, `exp3_best_params.json`, `results/models/*.joblib`, confusion matrices in `results/figures/exp3/` |
 | 4 | `python -m experiments.exp4_feature_importance` | Which features matter most? | `results/tables/exp4_feature_importance.csv`, importance plots in `results/figures/exp4/` |
 | 5 | `python -m experiments.exp5_deep_learning` | Can a deep learning model on the raw URL text match models on engineered features? | `results/tables/exp5_deep_learning.csv`, CNN training history, a confusion matrix for every model in `results/figures/exp5/` |
+| Errors | `python -m experiments.error_analysis` (after 3) | Which URLs do the tuned models get wrong, and how do they score when the `https://www.` prefix gives nothing away? | `results/tables/error_analysis_scores.csv`, `error_analysis_errors.csv` |
 
 ## Project layout
 
@@ -52,7 +52,7 @@ phishing_detection/     reusable package
   evaluate.py           CV and held-out metrics, confusion matrix plots, CSV output
   features.py           feature ranking (RF importance, mutual information)
   tuning.py             hyperparameter search spaces and RandomizedSearchCV
-experiments/            one script per planned experiment
+experiments/            one script per experiment, plus the error analysis
 scripts/download_data.py
 notebooks/              EDA and scratch work
 tests/                  pytest smoke tests
@@ -134,6 +134,8 @@ partly encode that prefix (a Random Forest predicts the prefix from them at 99.5
 to URLs that start with `https://www.`, where the prefix gives nothing away, a Random Forest on the URL
 features reaches only 0.83 F1. Report that subset as the hard evaluation; it is in line with the 0.87 F1
 the Experiment 5 text models reach on normalized URLs.
+`python -m experiments.error_analysis` runs this check on the tuned ablated models: F1 is 0.88 for
+Logistic Regression, 0.74 for the Decision Tree and 0.84 for the Random Forest.
 
 ## Notes and caveats
 
