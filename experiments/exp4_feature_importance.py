@@ -2,9 +2,6 @@
 
 Owner: Wilfred (Weeks 3-5).
 Run: python -m experiments.exp4_feature_importance
-"""
-
-Run: python -m experiments.exp4_feature_importance
 (Run Experiment 3 first.)
 """
 import argparse
